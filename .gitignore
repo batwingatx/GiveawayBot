@@ -1,7 +1,8 @@
-*.txt
 *.jar
-*.sh
 nb*.xml
+.env
+.env.*
+*.log
 /live/
 /test/
 /backup/
