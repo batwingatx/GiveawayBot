@@ -1,46 +1,25 @@
-## [GiveawayBot](https://giveawaybot.party)
+# GiveawayBot (Batwing fork)
 
-[![Stars](https://img.shields.io/github/stars/jagrosh/GiveawayBot.svg)](https://github.com/jagrosh/GiveawayBot/stargazers)
-[![GuildCount](https://img.shields.io/badge/dynamic/json.svg?label=servers&url=https%3A%2F%2Fdiscord.bots.gg%2Fapi%2Fv1%2Fbots%2F294882584201003009&query=%24.guildCount&colorB=7289DA)](https://discord.bots.gg/bots/294882584201003009)
-[![Patreon](https://img.shields.io/badge/donate-Patreon-orange.svg)](https://www.patreon.com/discordgiveaways)
-[![CodeFactor](https://www.codefactor.io/repository/github/jagrosh/giveawaybot/badge)](https://www.codefactor.io/repository/github/jagrosh/giveawaybot)<br>
-[![PrivacyPolicy](https://img.shields.io/badge/Privacy%20Policy--lightgrey.svg?style=social)](https://gist.github.com/jagrosh/f1df4441f94ca06274fa78db7cc3c526#privacy-policy)
-[![License](https://img.shields.io/github/license/jagrosh/GiveawayBot.svg)](https://github.com/jagrosh/GiveawayBot/blob/master/LICENSE)
-[![ObjectDB](https://img.shields.io/badge/database-ObjectDB-556699)](https://www.objectdb.com/)
-[![Discord](https://discordapp.com/api/guilds/585687812548853760/widget.png)](https://discordapp.com/invite/Q5wxTJF)
+This is the BatwingATX fork of [jagrosh/GiveawayBot](https://github.com/jagrosh/GiveawayBot), a Discord bot that runs giveaways with slash commands and an entry button. It is licensed under the Apache License 2.0 (see `LICENSE`). The original code and its credit belong to the upstream authors.
 
-Hold giveaways quickly and easily on your Discord server! GiveawayBot is powered by [DiscordInteractions](https://github.com/jagrosh/DiscordInteractions) and [ObjectDB](https://www.objectdb.com/).
+## Status
 
-## Invite
-If you'd like to add **GiveawayBot** to your server, use the following link:<br>
-🔗 **https://giveawaybot.party/invite**
+- Kept as a starting point for an automated way to give visitors gifts. The idea is the owner's, from 2026-12-21, and is based on something he saw elsewhere.
+- Not deployed, run or used by Batwing yet.
+- The code is unchanged from upstream commit `3c49dcf` (2024-07-05). Batwing changes so far are documentation and repository hygiene only; see `CHANGELOG.md`.
 
-## Usage
-### Commands  
-  * **/ghelp** - Shows the available commands
-  * **/gabout** - Shows information about the bot
-  * **/ginvite** - Shows a link to add the bot to your server
-  * **/gcreate** - Interactive giveaway setup
-  * **/gstart \<time> \<winners> \<prize>** - Starts a new giveaway in the current channel. Users can click the button to enter the giveaway. The time can be in seconds, minutes, hours, or days. Specify the time unit with an "s", "m", "h", or "d", for example `30s` or `2h`.
-  * **/gend \<giveaway_id>** - Ends a giveaway and picks the appropriate number of winners immediately
-  * **/gdelete \<giveaway_id>** - Deletes the specified giveaway without picking winners
-  * **/glist** - Lists currently-running giveaways on the server.
-  * **/greroll \<giveaway_id>** - Picks a new winner from the specified giveaway. You can also right-click (or long-press on mobile) on an ended giveaway and select Apps > Reroll Giveaway to reroll.
-  * **/gsettings show** - Shows GiveawayBot's settings on the server. Some settings are set automatically, such as locale.
-  * **/gsettings set color \<hex_code>** - Sets the color of the embed used for giveaways
-  * **/gsettings set emoji \<emoji>** - Sets the emoji or text used on the button to enter giveaways
+## Upstream details
 
-### Buttons  
-  * Press the button on an active giveaway to enter the giveaway
-  * Press the giveaway summary button on an ended giveaway to view a summary of a giveaway
+The original README, with the command list, is kept in `docs/UPSTREAM-README.md`. The invite link, donation link and support server in it belong to the upstream bot, not to this fork.
 
----
+## Build notes
 
-## Getting Support
-If you need help with the bot, please join [GiveawayBot Support](https://discord.gg/giveawaybot).
+From `pom.xml`:
 
-## Localization
-If you'd like to contribute translations, please take a look at the [messages.properties](https://github.com/jagrosh/GiveawayBot/blob/master/src/main/resources/localization/messages.properties) file, as well as other files in the [localization directory](https://github.com/jagrosh/GiveawayBot/blob/master/src/main/resources/localization). Localization files take the form `messages-locale.properties`, for example: `messages-de.properties` for German, or `messages-en-US.properties` for United States English. A list of locales is available [here](https://discord.com/developers/docs/reference#locales).
+- Maven project, artifact `GiveawayBot` version 4.0. The main class is `com.jagrosh.giveawaybot.Main`, which loads its settings with Typesafe Config.
+- Depends on JDA 5.0.0-alpha.9, ObjectDB 2.8.7 and DiscordInteractions `master-SNAPSHOT`. The last one is an unpinned snapshot, so a build may not be reproducible.
+- Batwing has not built or tested it yet.
 
-## Self-Hosting
-Self-hosting your own copy of this bot is not supported nor recommended; the source code is provided here so users and other bot developers can see how the bot functions. No help will be provided for editing, compiling, or building any code in this repository, and any changes must be documented as per the [license](https://github.com/jagrosh/GiveawayBot/blob/master/LICENSE).
+## Versioning
+
+Changes are made by pull request. Releases, if there are any, are git tags with entries in `CHANGELOG.md`.
